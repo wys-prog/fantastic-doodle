@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Révisions de philosophie</title>
+<style>
+:root{--bg:#f5f3ee;--card:#fff;--tx:#1d2030;--mu:#667;--bd:#dedbd2;--a:#0ea5c4;--ok:#1a8f55;--ko:#c93a3a}
+@media(prefers-color-scheme:dark){:root{--bg:#14161f;--card:#1e2130;--tx:#eef0fa;--mu:#a0a6c0;--bd:#2f3450;--ok:#4cc88a;--ko:#ef7676}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 Georgia,"Iowan Old Style",serif}
+h1,h2,h3,button,.ui{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;margin:8px 0 4px}
+.sub{color:var(--mu);margin:0 0 18px}
+.tabs,.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{cursor:pointer;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px;font-size:.95rem}
+button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.tabs button.on{background:var(--a);border-color:var(--a);color:#fff;font-weight:700}
+.modes button.on{border-color:var(--a);box-shadow:inset 0 -3px 0 var(--a)}
+.box{background:var(--card);border:1px solid var(--bd);border-left:6px solid var(--a);border-radius:8px;padding:14px 18px;margin-bottom:12px}
+.box h3{margin:0 0 4px;font-size:1rem;color:var(--a)}
+.box p{margin:0}
+h2{font-size:1.15rem;margin:22px 0 10px}
+blockquote{margin:0 0 10px;padding:8px 14px;border-left:3px solid var(--a);font-style:italic}
+blockquote span{display:block;font-style:normal;color:var(--mu);font-size:.9rem}
+.card{min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.15rem;padding:26px;width:100%;border-left-width:6px}
+.card.back{background:var(--a);color:#fff;border-color:var(--a)}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--a);border-radius:3px;transition:width .3s}
+.opt{display:block;width:100%;text-align:left;margin-bottom:8px;padding:12px 14px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 15%,var(--card))}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.go{background:var(--a);border-color:var(--a);color:#fff;font-weight:700}
+.big{font-size:2.6rem;font-weight:700;color:var(--a);margin:10px 0}
+.mu{color:var(--mu)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Révisions de philosophie</h1>
+<p class="sub ui">Justice, vérité, science, liberté : relis la fiche, retourne les cartes, puis teste-toi.</p>
+<div class="tabs" id="tabs"></div>
+<div class="modes" id="modes"></div>
+<div id="view"></div>
+</main>
+<script>
+const D={
+justice:{n:'Justice',c:'#0ea5c4',
+def:"Principe moral et social qui consiste à attribuer à chacun ce qui lui revient légitimement. Elle vise l'équilibre, l'équité et le respect des droits (latin justus : conforme au droit).",
+pts:[
+['Légal ≠ légitime',"Est légal ce qui est conforme à la législation ; est légitime ce qui est conforme à la justice et à l'équité morale."],
+['Droit positif et droit naturel',"Le droit positif regroupe les lois d'un État (relatives à un lieu et une époque). Le droit naturel est un idéal universel : les droits de l'homme (pour Locke : vie, biens, liberté)."],
+["L'anneau de Gygès","Glaucon : sans surveillance ni punition, l'homme serait plus injuste que juste. Reste-t-on moral quand on échappe à toute sanction ?"],
+['Le droit du plus fort',"Pour Rousseau, il est contradictoire : la force est une puissance physique, pas un principe moral ou juridique. Elle ne fonde aucun droit durable."],
+["Deux égalités (Aristote)","Égalité arithmétique : justice commutative, stricte égalité. Égalité de proportions : justice distributive, c'est l'équité."],
+['Désobéir au nom de la justice ?',"Hobbes : seules les lois de l'État disent ce qui est juste. Spinoza : il est illégitime de contester la loi. Cicéron : le droit naturel peut justifier la désobéissance civile."]],
+au:[['Platon',"Justice = vertu : chaque chose est à la place qu'elle doit occuper et s'agence harmonieusement avec le reste."],
+['Aristote',"Justice = accomplissement d'actions qui produisent le bonheur pour une communauté politique."],
+['John Rawls',"La justice l'emporte sur tous les autres impératifs. Justice = égalité (mêmes lois pour tous) + équité (offrir à chacun ce qui lui est dû)."],
+['Rousseau',"Justice = égalité entre les citoyens + respect de la volonté générale (l'intérêt commun). La pitié, sentiment naturel, fonde la morale."]],
+ci:[["Fais à autrui comme tu veux qu'on te fasse",'Rousseau'],["Commettre l'injustice est pire que la subir, et quant à moi je préfère mieux la subir que la commettre",'Platon'],["La justice contient en elle toutes les autres vertus",'Aristote']],
+qcm:[
+["Qu'est-ce qui distingue le légitime du légal ?",["Le légitime est conforme à la justice et à l'équité morale","Le légitime est ce que les tribunaux appliquent","Le légal est un idéal universel","Il n'y a aucune différence"],0,"Le légal suit la législation en vigueur ; le légitime renvoie à la justice morale."],
+["L'anneau de Gygès, évoqué par Glaucon, pose la question de…",["la meilleure forme de gouvernement","la morale de celui qui échappe à toute sanction","l'égalité des richesses","la désobéissance civile"],1,"Invisible et impuni, l'homme resterait-il juste ?"],
+["Chez Aristote, l'égalité de proportions correspond à…",["la justice commutative","la justice corrective","la justice distributive (l'équité)","la justice divine"],2,"L'égalité arithmétique est commutative ; celle de proportions est distributive."],
+["Pourquoi Rousseau juge-t-il le « droit du plus fort » contradictoire ?",["Les faibles sont plus nombreux","La force est physique et non un principe moral ou juridique","Le plus fort perd toujours","Il est interdit par la Constitution"],1,"Une force ne peut pas fonder un droit durable et légitime."],
+["Pour Hobbes, qui décide de ce qui est juste ou injuste ?",["La conscience individuelle","Le droit naturel","L'Église","Les lois instituées par l'État"],3,"Sans société, rien n'est juste ni injuste : c'est l'absolutisme de l'État."],
+["Selon Rousseau, qu'est-ce qui fonde la morale et la justice ?",["La raison pure","La pitié, sentiment naturel","La peur de la punition","La loi du plus fort"],1,"L'homme répugne à commettre l'injustice parce qu'il a de la pitié : c'est une bonté naturelle, non raisonnée."],
+["Pourquoi Hume juge-t-il l'égalité parfaite peu souhaitable ?",["Elle avantage les plus forts","Elle est impossible et dangereuse (loi sévère, surveillance accrue)","Elle est contraire au droit naturel","Elle ruine l'État"],1,"Tout mettre au même niveau, par exemple dans la pauvreté, exigerait une surveillance accrue."],
+["Que défend Stuart Mill à propos des inégalités ?",["Elles sont toujours injustes","Elles sont naturelles donc légitimes","Elles peuvent être acceptées si elles font le bonheur de la majorité","Elles doivent être supprimées par la force"],2,"C'est l'utilitarisme : la police peut légalement user de la force, pas un citoyen ordinaire."],
+["Pour Locke, quels sont les droits naturels de l'homme ?",["Vie, biens, liberté","Égalité, fraternité, laïcité","Vote, travail, éducation","Pouvoir, gloire, richesse"],0,"Le droit naturel est un idéal de loi universelle : les droits inaliénables de l'homme."]]},
+verite:{n:'Vérité',c:'#d9a400',
+def:"Correspondance entre ce que l'on dit et ce qui est réel (latin veritas). Le langage conceptuel est le lieu de la vérité.",
+pts:[
+['Trois types de vérité',"Vérité de raison (raisonnement logique, ex. syllogisme), vérité de fait (faits réels et vérifiables), vérité de cœur (sentiments et sensibilité)."],
+['Ce à quoi elle s\'oppose',"L'erreur (défaut de connaissance), l'illusion (l'esprit se trompe lui-même, par désir), le mensonge (pour Kant, jamais justifiable), l'opinion (doxa, admise sans examen) et le relativisme."],
+['Réel ≠ vrai',"Le réel est indépendant de nous ; la vérité est humaine, elle relève de ce que nous disons. Les faits sont réels ou irréels, jamais vrais ou faux."],
+['Critères de la vérité',"Platon : permanence et universalité (science ≠ opinion). Saint Thomas d'Aquin : adéquation entre l'esprit et la réalité."],
+['Reconnaître le vrai',"Épicuriens : méthode intuitive (les sens garantissent la vérité). Descartes : méthode discursive, il doute de tout ce qui peut être douteux."],
+['Persuader ≠ convaincre',"Persuader, c'est faire appel à la sensibilité ; convaincre, c'est faire appel à la raison."]],
+au:[['Socrate',"La vérité n'est pas innée, elle doit être acquise ; la plupart de nos acquis sont des opinions."],
+['Platon',"La vérité est une élévation de l'âme : allégorie de la caverne (République), l'éducation mène de l'ombre à la lumière."],
+['Hume',"Aucune vérité n'est définitive, seule l'expérience la révèle (empirisme)."],
+['Nietzsche',"Il existe plusieurs vérités ; elle est une invention de l'homme pour accroître sa domination (Vérité et mensonge au sens extra-moral)."],
+['Kant',"Dire la vérité est un devoir absolu pour l'homme."]],
+ci:[["L'homme est la mesure de toute chose",'Protagoras'],["La vérité vous rendra libres",'Évangile selon Jean'],["La vérité est fille de discussion, non fille de sympathie",'Bachelard'],["Vrai et faux sont des attributs de la parole et non des choses",'Hobbes']],
+qcm:[
+["Qu'est-ce qu'une vérité de raison ?",["Une vérité liée aux sentiments","Le résultat d'un raisonnement logique, comme un syllogisme","Un fait vérifiable dans le réel","Une opinion justifiée"],1,"La vérité de fait repose sur le réel, celle de cœur sur la sensibilité."],
+["Pour saint Thomas d'Aquin, la vérité est…",["la mesure de toute chose","un devoir moral","l'adéquation entre l'esprit et la réalité","une illusion du désir"],2,"« Il neige » n'est vrai que s'il neige réellement."],
+["Pourquoi dit-on que les faits ne sont jamais « vrais » ou « faux » ?",["Parce qu'ils sont subjectifs","Parce que le vrai et le faux relèvent du langage, pas du réel","Parce qu'ils changent","Parce que seuls les sens les connaissent"],1,"Les faits sont réels ou irréels ; seule une affirmation est vraie ou fausse."],
+["Quelle méthode Descartes utilise-t-il pour reconnaître la vérité ?",["La méthode intuitive des épicuriens","La méthode discursive (raisonnement implacable)","La foi","L'opinion commune"],1,"Preuve, analyse, synthèse, vérification : tout ce dont on peut douter est tenu pour faux."],
+["Que signifie convaincre ?",["Faire appel à la sensibilité","Imposer son opinion","Faire appel à la raison","Mentir par bonne intention"],2,"Persuader touche la sensibilité ; convaincre s'adresse à la raison."],
+["Qu'est-ce qu'une vérité de cœur ?",["Un fait vérifiable","Une vérité intérieure liée aux sentiments et à la sensibilité","Un raisonnement logique","Une erreur de l'intellect"],1,"Elle s'oppose à la raison : c'est la vérité du ressenti."],
+["Quelle différence entre erreur et illusion ?",["Aucune","L'erreur est volontaire, l'illusion non","L'erreur ne met en jeu que l'intellect, l'illusion relève du désir","L'illusion est une opinion justifiée"],2,"L'erreur vient d'un manque de connaissance ; dans l'illusion, l'esprit se trompe lui-même par désir."],
+["Que soutient le relativisme ?",["La vérité est universelle et permanente","Il n'existe pas de vérité absolue, seulement des points de vue","Seule la science dit le vrai","La vérité est innée"],1,"On distingue alors le relatif (quelque chose pour soi) de l'absolu (quelque chose en soi)."],
+["Pour Kant, le mensonge est…",["parfois justifié par les circonstances","un simple défaut de connaissance","une vérité de cœur","toujours injuste : aucune situation ne peut le justifier"],3,"Dire la vérité est un impératif moral, un devoir absolu."]]},
+science:{n:'Science',c:'#2563eb',
+def:"Ensemble de connaissances rationnelles et vérifiables, fondées sur l'observation, l'expérience et le raisonnement (latin scientia : savoir). Elle cherche les lois générales des phénomènes.",
+pts:[
+['Déduction et induction',"Déduction : à partir de principes premiers universels, tout découle. Induction : partir des faits pour tirer des généralités (probable, jamais certain)."],
+['La méthode scientifique',"Observation → hypothèse → expérimentation → vérification. Elle garantit une connaissance objective, à distinguer de l'opinion et de la croyance."],
+["L'adversaire de la science","Ce n'est pas l'ignorance mais le dogmatisme : affirmer avoir raison sans accepter d'être contredit."],
+['Réalisme et pragmatisme',"Réalisme : décrire le monde tel qu'il est. Pragmatisme : permettre d'agir dans le monde plutôt que de le connaître en soi."],
+['Les limites',"La science ne dit pas ce qu'est la vie, ne dicte pas comment agir (moralité, bioéthique) et ne répond pas aux questions métaphysiques (Dieu existe-t-il ?)."],
+['Classer les sciences',"Expérimentales (physique, chimie), formelles (mathématiques), humaines (histoire, sciences politiques). L'épistémologie est la philosophie des sciences."]],
+au:[['Hume',"Empirisme : la connaissance vient uniquement de l'expérience."],
+['Comte',"Positivisme : toutes les connaissances reposent sur des bases empiriques, observables et quantifiables."],
+['Popper',"Falsificationnisme : toute théorie scientifique doit être réfutable pour rester ouverte au progrès."],
+['Descartes',"Science = raison + méthode rigoureuse (Discours de la méthode)."],
+['Bachelard',"La science progresse à travers des révolutions (Copernic, Galilée, Newton, Darwin, Einstein, Heisenberg)."]],
+ci:[["Le commencement de toutes les sciences, c'est l'étonnement de ce que les choses sont ce qu'elles sont",'Aristote'],["Une expérience scientifique est une expérience qui contredit l'expérience commune",'Bachelard'],["La science est le grand antidote du fanatisme et de la superstition",'Smith'],["La science est un outil puissant. L'usage qu'on en fait dépend de l'homme, pas de l'outil",'Einstein']],
+qcm:[
+["Que signifie le falsificationnisme de Popper ?",["Une théorie doit pouvoir être réfutée pour rester scientifique","Toute théorie est fausse","Seule l'expérience fait la science","La science doit être neutre"],0,"Une théorie irréfutable se ferme au progrès."],
+["Que fait l'induction ?",["Elle part de principes universels","Elle part de cas particuliers pour établir une loi générale, seulement probable","Elle prouve avec certitude","Elle remplace l'expérience"],1,"Elle généralise donc n'est que probable et non certaine."],
+["Quel est l'adversaire de la science selon ces notes ?",["L'ignorance","La religion","Le dogmatisme","Le doute"],2,"Le dogmatisme affirme avoir raison sans accepter d'être contredit."],
+["Les mathématiques appartiennent aux sciences…",["expérimentales","humaines","formelles","naturelles"],2,"Sciences formelles : algébriques, comme les mathématiques."],
+["Quel est l'apport de Galilée ?",["Il fonde les lois sur la spéculation","Il place l'observation et l'expérience au centre : naissance de la science moderne","Il invente le positivisme","Il sépare science et morale"],1,"On passe de la science ancienne, spéculative, à la science moderne empiriste."],
+["Quelles sont les étapes de la méthode scientifique ?",["Hypothèse, croyance, conclusion","Observation, hypothèse, expérimentation, vérification","Intuition, foi, déduction","Expérimentation, opinion, conclusion"],1,"Elle suit des règles strictes (protocole) pour une connaissance objective."],
+["Que défend Comte avec le positivisme ?",["La science est une croyance","Seule la raison pure compte","Les connaissances doivent reposer sur des bases empiriques, observables et quantifiables","La science dicte la morale"],2,"Toute connaissance doit être établie sur l'observable."],
+["Laquelle de ces questions échappe à la science ?",["La chute des corps","La vitesse de la lumière","L'ébullition de l'eau","Dieu existe-t-il ?"],3,"C'est une question métaphysique, au même titre que la moralité (bioéthique)."],
+["Que dit Weber de la science ?",["Elle est neutre, mais ses applications sont influencées par nos valeurs","Elle est toujours immorale","Elle impose des valeurs","Elle est une religion"],0,"C'est la neutralité axiologique."],
+["Quel est le but de la science selon le pragmatisme ?",["Décrire le monde tel qu'il est","Prouver l'existence de Dieu","Permettre d'agir dans le monde plutôt que de le connaître en soi","Remplacer la philosophie"],2,"Le réalisme, lui, veut décrire le monde tel qu'il est."]]},
+liberte:{n:'Liberté',c:'#7c5cf0',
+def:"Capacité d'agir, de penser et de choisir sans contrainte extérieure. Elle suppose l'autonomie de la volonté (latin liber).",
+pts:[
+['Liberté et déterminisme',"Le déterminisme affirme que tout événement a une cause qui le produit nécessairement : rien n'arrive par hasard."],
+['Négative et positive',"Négative : absence de contraintes extérieures (on ne m'empêche pas de…). Positive : capacité réelle d'agir et de se réaliser (je suis libre de faire…)."],
+['Quatre déterminismes',"Physique (lois), biologique (faim, soif), social (statistiques de mariages, suicides), psychique (inconscient de Freud)."],
+['Faire ce que l\'on veut ?',"Liberté d'indifférence : tout faire sans motif. Libre arbitre : vouloir ses actes. Autonomie : suivre sa raison plutôt que ses désirs (autos = soi-même, nomos = loi)."],
+['Stoïciens',"Être libre, c'est accepter le destin et se détacher de tout ce qui est indépendant de sa volonté."],
+['Loi et liberté',"Pas de liberté sans loi (Rousseau, Kant) : faire ce qu'on veut nuit souvent à l'intérêt commun. Paradoxe : la loi limite la liberté."]],
+au:[['Descartes',"L'homme possède un libre arbitre absolu : il peut agir librement indépendamment des déterminismes."],
+['Spinoza',"L'homme n'est pas libre car tout est déterminé : déterminisme. La liberté est une illusion née de l'ignorance des causes."],
+['Kant et Rousseau',"Liberté = agir selon la raison dans l'intérêt général, pas faire ce que l'on veut dans l'absolu."],
+['Sartre',"Existentialisme : l'existence précède l'essence ; l'homme construit son existence par ses choix. Liberté totale, responsabilité totale."]],
+ci:[["L'homme est condamné à être libre",'Sartre'],["Les hommes se croient libres par cela seul qu'ils sont conscients de leurs actions mais qu'ils ignorent les causes qui les déterminent",'Spinoza'],["L'homme est né libre et partout il est dans les fers",'Rousseau']],
+qcm:[
+["Qu'est-ce que la liberté négative ?",["La capacité réelle de se réaliser","L'absence de contraintes ou d'interférences extérieures","Le fait d'obéir à la loi","L'indifférence aux motifs"],1,"La positive, elle, est la capacité réelle d'agir."],
+["Quel déterminisme renvoie à l'inconscient de Freud ?",["Physique","Biologique","Social","Psychique"],3,"Des choix dictés par quelque chose qui nous dépasse : actes manqués, troubles mentaux."],
+["Que signifie être autonome (autos / nomos) ?",["Faire ce qui nous plaît","Être soi-même sa propre loi","Obéir à l'État","Suivre ses désirs"],1,"S'auto-déterminer par la raison plutôt que par le désir."],
+["Pourquoi Spinoza juge-t-il la liberté illusoire ?",["Parce que la loi nous contraint","Parce que Dieu l'interdit","Parce que nous ignorons les causes qui nous déterminent","Parce que les sociétés sont injustes"],2,"Le déterminisme est universel ; il anéantit la possibilité de choix."],
+["Que veut dire « l'existence précède l'essence » (Sartre) ?",["L'homme est défini à la naissance","L'homme se définit par ses choix et ses actes","Dieu fixe notre nature","Nous n'avons aucune responsabilité"],1,"Ma liberté est totale, donc ma responsabilité est totale."],
+["Pour les Stoïciens, comment être libre ?",["En faisant tout ce qu'on veut","En acceptant le destin et en maîtrisant ses passions","En refusant toute loi","En fuyant la société"],1,"Il faut se détacher de tout ce qui est indépendant de sa volonté (Épictète, esclave mais libre intérieurement)."],
+["Chez Descartes, quel est l'aspect positif de la liberté ?",["Choisir entre le faux et le mal","Suivre ses désirs","Choisir le vrai et le bien","Accepter le destin"],2,"L'aspect négatif est le pouvoir de choisir entre le faux et le mal."],
+["Qu'est-ce que la liberté d'indifférence ?",["Décider indépendamment de tout motif, peu importe ce qui est bien ou mal","Obéir à la raison","Accepter son destin","Être libéré par l'État"],0,"Elle s'oppose au libre arbitre, où l'on est motivé et où l'on veut ses actes."],
+["Quel est le rapport entre loi et liberté pour Rousseau et Kant ?",["La loi détruit toujours la liberté","La loi est inutile","Pas de liberté sans loi : faire ce qu'on veut nuit souvent à l'intérêt commun","La liberté est absolue"],2,"Paradoxe : la loi limite la liberté, mais elle la rend possible."],
+["Quel déterminisme illustrent les statistiques de mariages ou de suicides ?",["Physique","Biologique","Psychique","Social"],3,"Le déterminisme social se lit dans les régularités statistiques."]]}
+};
+const $=s=>document.querySelector(s),sh=a=>[...a].sort(()=>Math.random()-.5);
+let cur='justice',mode='fiche',S={};
+const MODES=[['fiche','Fiche'],['cartes','Cartes'],['qcm','QCM']];
+function questions(k){
+ const ks=k==='mix'?Object.keys(D):[k],pool=[...new Set(Object.values(D).flatMap(d=>d.ci.map(c=>c[1])))];
+ return sh(ks.flatMap(x=>[
+  ...D[x].qcm.map(([q,o,a,e])=>{const g=o[a],oo=sh(o);return{q,o:oo,a:oo.indexOf(g),e}}),
+  ...D[x].ci.map(([q,au])=>{const o=sh([au,...sh(pool.filter(p=>p!==au)).slice(0,3)]);return{q:'Qui a dit : « '+q+' » ?',o,a:o.indexOf(au),e:'Citation de '+au+' ('+D[x].n+').'}})]));
+}
+function cards(k){const d=D[k];return sh([{f:'Définis : '+d.n,b:d.def},...d.au.map(([n,t])=>({f:'Que défend '+n+' ?',b:t})),...d.pts.map(([t,x])=>({f:t,b:x})),...d.ci.map(([q,a])=>({f:'« '+q+' »',b:'— '+a}))])}
+function go(k,m){
+ cur=k;mode=k==='mix'?'qcm':(m||mode);S={i:0,s:0,a:null,flip:0};
+ if(mode==='qcm')S.q=questions(cur);
+ if(mode==='cartes')S.c=cards(cur);
+ draw();
+}
+function draw(){
+ document.documentElement.style.setProperty('--a',cur==='mix'?'#d6457a':D[cur].c);
+ $('#tabs').innerHTML=Object.keys(D).concat('mix').map(k=>`<button class="${k===cur?'on':''}" onclick="go('${k}')">${k==='mix'?'Quiz mixte':D[k].n}</button>`).join('');
+ $('#modes').innerHTML=cur==='mix'?'':MODES.map(([m,l])=>`<button class="${m===mode?'on':''}" onclick="go(cur,'${m}')">${l}</button>`).join('');
+ $('#view').innerHTML=mode==='fiche'?fiche():mode==='cartes'?cartes():quiz();
+}
+function fiche(){const d=D[cur];return `<div class="box"><h3>Définition</h3><p>${d.def}</p></div>`+
+ d.pts.map(([t,x])=>`<div class="box"><h3>${t}</h3><p>${x}</p></div>`).join('')+
+ '<h2>Auteurs clés</h2>'+d.au.map(([n,x])=>`<div class="box"><h3>${n}</h3><p>${x}</p></div>`).join('')+
+ '<h2>Citations</h2>'+d.ci.map(([q,a])=>`<blockquote>« ${q} »<span>${a}</span></blockquote>`).join('')}
+function cartes(){const c=S.c[S.i];return `<p class="mu ui">Carte ${S.i+1} sur ${S.c.length}. Clique sur la carte pour la retourner.</p>
+ <button class="box card ${S.flip?'back':''}" onclick="S.flip=!S.flip;draw()">${S.flip?c.b:c.f}</button>
+ <div class="nav"><button onclick="mv(-1)" ${S.i?'':'disabled'}>Précédente</button><button onclick="go(cur,'cartes')">Mélanger</button><button class="go" onclick="mv(1)" ${S.i<S.c.length-1?'':'disabled'}>Suivante</button></div>`}
+function mv(n){S.i+=n;S.flip=0;draw()}
+function quiz(){
+ const Q=S.q,n=Q.length;
+ if(S.i>=n){const p=Math.round(S.s/n*100);return `<div class="box" style="text-align:center"><p class="ui">Quiz terminé</p><div class="big">${S.s} / ${n}</div><p>${p>=80?'Très solide, tu maîtrises ces notions.':p>=50?'Bien, relis les fiches sur les points manqués.':'Reprends la fiche puis refais le quiz.'}</p><div class="nav" style="justify-content:center"><button class="go" onclick="go(cur,'qcm')">Rejouer</button>${cur==='mix'?'':`<button onclick="go(cur,'fiche')">Revoir la fiche</button>`}</div></div>`}
+ const q=Q[S.i],done=S.a!==null;
+ return `<div class="bar"><i style="width:${S.i/n*100}%"></i></div><p class="mu ui">Question ${S.i+1} sur ${n} · score ${S.s}</p><h3 style="font-size:1.15rem;margin:0 0 14px">${q.q}</h3>`+
+ q.o.map((t,j)=>`<button class="opt ${done?(j===q.a?'ok':j===S.a?'ko':''):''}" ${done?'disabled':''} onclick="ans(${j})">${t}</button>`).join('')+
+ (done?`<div class="box"><p><b class="ui">${S.a===q.a?'Bonne réponse.':'Pas tout à fait.'}</b> ${q.e}</p></div><div class="nav" style="justify-content:flex-end"><button class="go" onclick="S.i++;S.a=null;draw()">${S.i<n-1?'Question suivante':'Voir mon score'}</button></div>`:'')}
+function ans(j){if(S.a!==null)return;S.a=j;if(j===S.q[S.i].a)S.s++;draw()}
+go('justice','fiche');
+</script>
+</body>
+</html>
